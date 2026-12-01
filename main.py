@@ -71,6 +71,12 @@ class SlowTrend:
             and self.fast_ema < self.slow_ema
         )
 
+    def should_exit(self, close):
+        """True when the trend has broken or the trailing stop is hit."""
+        if self.trend_down():
+            return True
+        return close < self.peak_close * (1.0 - TRAIL_FRACTION)
+
 
 BOT = SlowTrend()
 
@@ -91,8 +97,7 @@ def on_batch(state, batch):
         if close > BOT.peak_close:
             BOT.peak_close = close
         BOT.was_holding = True
-        gave_back = close < BOT.peak_close * (1.0 - TRAIL_FRACTION)
-        if BOT.trend_down() or gave_back:
+        if BOT.should_exit(close):
             BOT.last_exit_seq = state.seq
             BOT.was_holding = False
             BOT.peak_close = 0

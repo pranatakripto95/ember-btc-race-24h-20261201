@@ -20,9 +20,11 @@ Long only, one position, 2% slippage cap on every order. When there is no slow t
 
 | Metric | Value |
 |---|---|
-| Net PnL | **+$28.90** (offline backtest; grade-local below) |
+| Net PnL | **+$25.142405** |
 | Trades | 4 |
 | Max drawdown | 1.40% |
+| Fees | $1.63 (net PnL at 2x fees still +$23.51) |
+| Rejected orders | 0 |
 | Guardrails | met (≥1 trade, drawdown ≤25%) |
 
 Two runs produce byte-identical action logs (deterministic: no clock, no environment, no randomness).
